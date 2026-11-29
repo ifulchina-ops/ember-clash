@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Clash — Two-Player Fighting Game</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #14101d; height: 100%; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center;
+         font-family: system-ui, "Segoe UI", Arial, sans-serif; color: #f5e9d0; }
+  #wrap { width: min(960px, 100vw); }
+  canvas { display: block; width: 100%; height: auto; background: #1b1030; cursor: pointer; }
+  #help { max-width: 960px; padding: 10px 14px; font-size: 13px; line-height: 1.5;
+          color: #cbb98f; text-align: center; }
+  #help b { color: #ffd166; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="960" height="540"></canvas></div>
+<div id="help"><b>EMBER CLASH</b> — two fighters, one keyboard. P1 Ember: <b>A/D</b> move ·
+<b>W</b> jump · <b>S</b> block · <b>F</b> jab · <b>G</b> kick · <b>H</b> ember dash.
+P2 Frost: <b>←/→</b> move · <b>↑</b> jump · <b>↓</b> block · <b>K</b> jab ·
+<b>L</b> kick · <b>;</b> frost lance. First to 2 rounds wins. Press <b>Enter</b> to fight.</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
