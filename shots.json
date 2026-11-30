@@ -1,1 +1,1 @@
-[{"name":"01-cover.jpg","query":"?shot=play&seed=1"},{"name":"02-start.jpg","query":"?shot=start&seed=1"},{"name":"03-ko.jpg","query":"?shot=end&seed=1"}]
+[{"name":"01-cover.jpg","query":"?shot=start&seed=1"},{"name":"02-select.jpg","query":"?shot=select&seed=1"},{"name":"03-play.jpg","query":"?shot=play&seed=1"},{"name":"04-ko.jpg","query":"?shot=end&seed=1"}]

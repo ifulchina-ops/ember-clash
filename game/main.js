@@ -1,4 +1,4 @@
-// Ember Clash bootstrap: canvas, fixed-step loop, input wiring and the
+// Ember Clash v2 bootstrap: canvas, fixed-step loop, input wiring and the
 // ?shot= staged scenes used for screenshots.
 
 import { Match } from './engine.js';
@@ -22,7 +22,16 @@ function readCtl() {
   const p2 = readControls(input, P2_KEYS, true);
   const p2Touched = anyKey(input, P2_KEYS);
   const confirm = input.wasPressed('Enter') || input.wasPressed('Space') || input.mouse.clicked;
-  return { p1, p2, p2Touched, confirm };
+  // Character-select controls, edge-triggered so one tap moves one slot.
+  const sel = {
+    p1Left: input.wasPressed('KeyA'),
+    p1Right: input.wasPressed('KeyD'),
+    p1Pick: input.wasPressed('KeyF'),
+    p2Left: input.wasPressed('ArrowLeft'),
+    p2Right: input.wasPressed('ArrowRight'),
+    p2Pick: input.wasPressed('KeyK'),
+  };
+  return { p1, p2, p2Touched, confirm, sel };
 }
 
 let last = performance.now();

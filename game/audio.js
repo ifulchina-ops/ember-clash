@@ -50,6 +50,8 @@ export class Sfx {
   kick() { this.noise(0.12, 0.28); this.tone(120, 0.12, 'sine', 0.18, 70); }
   block() { this.tone(880, 0.05, 'square', 0.07); this.tone(1320, 0.04, 'square', 0.04); }
   special() { this.tone(280, 0.25, 'sawtooth', 0.10, 780); this.noise(0.18, 0.14); }
+  super() { this.tone(140, 0.5, 'sawtooth', 0.14, 1400); this.noise(0.4, 0.25); this.tone(70, 0.5, 'sine', 0.22, 40); }
+  combo() { this.tone(990, 0.06, 'square', 0.08); this.tone(1320, 0.06, 'square', 0.06); }
   ko() { this.noise(0.5, 0.35); this.tone(64, 0.5, 'sine', 0.28, 36); }
   bell() { this.tone(880, 0.4, 'sine', 0.12); this.tone(1318, 0.35, 'sine', 0.06); }
   click() { this.tone(620, 0.05, 'square', 0.07); }

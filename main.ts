@@ -1,14 +1,16 @@
-// Ember Clash hand-in (Node 22, standard library only): the game is this
-// directory's game/ folder, plain static files a desktop browser loads
-// offline, and this program hands it in. It copies game/ and screenshots/
-// from beside this file to /output and writes /output/dossier.json, the
-// summary the judge reads, with the vendored make.fun library.
+// Ember Clash v2 "Four Flames" hand-in (Node 22, standard library only):
+// the game is this directory's game/ folder — 4 fighters (Ember, Frost,
+// Volt, Terra), character select, combos, super meter, air attacks and 3
+// stages — plain static files a desktop browser loads offline, and this
+// program hands it in. It copies game/ and screenshots/ from beside this
+// file to /output and writes /output/dossier.json, the summary the judge
+// reads, with the vendored make.fun library.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-game.ts';
@@ -38,7 +40,10 @@ try {
   writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
   // Confirmation for a local run: the grader re-runs this program, so a
   // visible byte count catches a silently empty dossier before submit.
-  console.log(`main.ts: dossier.json written (${readFileSync(join(out, 'dossier.json')).length} bytes)`);
+  // The screenshot count is logged too — the v2 hand-in carries 4 shots
+  // (cover, select, play, KO) and the dossier cap is 4.
+  const shotCount = existsSync(join(out, 'screenshots')) ? readdirSync(join(out, 'screenshots')).length : 0;
+  console.log(`main.ts: dossier.json written (${readFileSync(join(out, 'dossier.json')).length} bytes, ${shotCount} screenshots)`);
 } catch (err) {
   if (err instanceof DossierError) {
     // buildDossier stops at its first refusal; its message names the file
